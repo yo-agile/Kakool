@@ -11,6 +11,15 @@
 # Logs
 *.log
 
+# Dev containers - track specific config files
+.devcontainer/
+
+# But always include required devcontainer files
+!.devcontainer/
+!.devcontainer/devcontainer.json
+!.devcontainer/post-create.sh
+!.devcontainer/Dockerfile
+
 # Node
 node_modules/
 package-lock.json

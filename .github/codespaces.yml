@@ -1,0 +1,30 @@
+# GitHub Codespaces Configuration
+# This file defines the development container for GitHub Codespaces
+
+default_branch: main
+dev_url: https://github.com/codespaces/new?repo=avacocloud/XHTTP-Installer
+
+# Additional ports to forward (optional)
+additional_ports:
+  - port: 3000
+    protocol: tcp
+    visibility: public
+
+# Dev container settings
+dev_container:
+  # The Docker image to use - using a pre-built image is faster
+  image: mcr.microsoft.com/devcontainers/base:ubuntu
+  
+  # Or use a custom Dockerfile
+  # dockerfile: .devcontainer/Dockerfile
+  
+  # Features to install
+  features:
+    - src: ghcr.io/devcontainers/features/node
+      options: '{"version":"20"}'
+    - src: ghcr.io/devcontainers/features/git
+      options: '{}'
+  
+  # Post-create command runs after the container is created
+  # Using a script in the repo for faster startup
+  # post_create_command: bash .devcontainer/post-create.sh
